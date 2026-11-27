@@ -85,8 +85,8 @@ public final class ImageUtils {
     public static BufferedImage scaleImageAbsolut(final Image src, final int width, final int height) {
         final BufferedImage bufferedImage = ImageUtils.toBufferedImage(src);
 
-        final double scaleX = ((double) width) / bufferedImage.getWidth();
-        final double scaleY = ((double) height) / bufferedImage.getHeight();
+        final double scaleX = (double) width / bufferedImage.getWidth();
+        final double scaleY = (double) height / bufferedImage.getHeight();
 
         return ImageUtils.scaleImage(bufferedImage, scaleX, scaleY);
     }
@@ -214,14 +214,14 @@ public final class ImageUtils {
         final BufferedImage bufferedImage = ImageUtils.toBufferedImage(image);
 
         // Sobel Operator, horizontal & vertikal
-        final float[] matrix = new float[]{0.0f, -1.0f, 0.0f, -1.0f, 4.0f, -1.0f, 0.0f, -1.0f, 0.0f};
+        final float[] matrix = {0.0F, -1.0F, 0.0F, -1.0F, 4.0F, -1.0F, 0.0F, -1.0F, 0.0F};
 
         // // Sobel Operator, horizontal
-        // final float[] matrix = new float[] {1.0f, 2.0f, 1.0f, 0.0f, 0.0f, 0.0f, -1.0f, -2.0f, -1.0f};
+        // final float[] matrix = {1.0F, 2.0F, 1.0F, 0.0F, 0.0F, 0.0F, -1.0F, -2.0F, -1.0F};
         // // Sobel Operator, vertikal
-        // final float[] matrix = new float[] {1.0f, 0.0f, -1.0f, 2.0f, 0.0f, -2.0f, 1.0f, 0.0f, -1.0f};
+        // final float[] matrix = {1.0F, 0.0F, -1.0F, 2.0F, 0.0F, -2.0F, 1.0F, 0.0F, -1.0F};
         // // Sobel Operator, diagonal
-        // final float[] matrix = {-1.0f, -2.0f, -1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 2.0f, 1.0f};
+        // final float[] matrix = {-1.0F, -2.0F, -1.0F, 0.0F, 0.0F, 0.0F, 1.0F, 2.0F, 1.0F};
 
         final Kernel kernel = new Kernel(3, 3, matrix);
         final RenderingHints hints = new RenderingHints(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
